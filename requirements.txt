@@ -1,0 +1,7 @@
+fastapi==0.143.3
+uvicorn==0.54.0
+pydantic==2.14.1
+requests==2.34.2
+SQLAlchemy>=2.0,<2.1
+qrcode>=8.0,<9
+psycopg[binary]>=3.2,<4

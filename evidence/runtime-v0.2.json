@@ -1,0 +1,9 @@
+{
+  "health": {
+    "ok": true,
+    "version": "0.2.0",
+    "delivery_provider": "local-simulator"
+  },
+  "root_status": 200,
+  "url": "http://127.0.0.1:8010"
+}

@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventops
+      POSTGRES_PASSWORD: eventops-local
+      POSTGRES_DB: eventops
+    volumes:
+      - eventops-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventops"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8010:8010"
+    environment:
+      EVENTOPS_DATABASE_URL: postgresql+psycopg://eventops:eventops-local@db:5432/eventops
+      EVENTOPS_EMBEDDED_WORKER: "0"
+      EVENTOPS_OLLAMA_URL: http://host.docker.internal:11434
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://127.0.0.1:8010/api/health',timeout=2).raise_for_status()"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker"]
+    environment:
+      EVENTOPS_DATABASE_URL: postgresql+psycopg://eventops:eventops-local@db:5432/eventops
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  eventops-db:

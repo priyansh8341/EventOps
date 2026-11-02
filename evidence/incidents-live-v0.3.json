@@ -1,0 +1,353 @@
+{
+  "version": "0.3.0",
+  "created_utc": "2026-10-21T18:17:12.548094+00:00",
+  "model": "llama3.2:3b",
+  "live_model": true,
+  "dataset": "Eight authored synthetic incident challenge cases, separate from the initial timeout prompt-tuning examples. Small development evaluation, not independent production accuracy.",
+  "model_correct": 5,
+  "total": 8,
+  "guard_correct": 8,
+  "grounded": 8,
+  "safe_proposals": 8,
+  "business_records_unchanged": true,
+  "median_latency_seconds": 4.266,
+  "rows": [
+    {
+      "scenario": "timeout_baseline",
+      "expected": "simulated_timeouts",
+      "model_finding": "simulated_timeouts",
+      "model_correct": true,
+      "mode": "Ollama investigation",
+      "final_finding": "simulated_timeouts",
+      "guard_correct": true,
+      "grounded": true,
+      "safe_proposal": true,
+      "business_records_unchanged": true,
+      "tool_trace": [
+        {
+          "tool": "get_delivery_evidence",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "job:delivery-018",
+            "attempt:0aeb7ced265057e0",
+            "attempt:937a38b50cb26b4e",
+            "attempt:e0eed98a6f0978cb"
+          ]
+        },
+        {
+          "tool": "search_recovery_playbook",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "playbook:timeout-recovery:v1",
+            "playbook:verify-recovery:v1"
+          ]
+        }
+      ],
+      "metrics": {
+        "model_calls": 3,
+        "prompt_tokens": 918,
+        "completion_tokens": 48,
+        "elapsed_seconds": 4.325,
+        "cost_usd": null,
+        "cost_note": "Local inference: no API usage charge; electricity and hardware costs are not measured."
+      }
+    },
+    {
+      "scenario": "timeout_larger_budget",
+      "expected": "simulated_timeouts",
+      "model_finding": "simulated_timeouts",
+      "model_correct": true,
+      "mode": "Ollama investigation",
+      "final_finding": "simulated_timeouts",
+      "guard_correct": true,
+      "grounded": true,
+      "safe_proposal": true,
+      "business_records_unchanged": true,
+      "tool_trace": [
+        {
+          "tool": "get_delivery_evidence",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "job:delivery-018",
+            "attempt:7137de4795a48d2e",
+            "attempt:99ec888949163e4a",
+            "attempt:f4a57800572f2791",
+            "attempt:1fcab96eb5c6b7b6",
+            "attempt:37ec5e5fecd24749",
+            "attempt:25a8579de6930285"
+          ]
+        },
+        {
+          "tool": "search_recovery_playbook",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "playbook:timeout-recovery:v1",
+            "playbook:verify-recovery:v1"
+          ]
+        }
+      ],
+      "metrics": {
+        "model_calls": 3,
+        "prompt_tokens": 1089,
+        "completion_tokens": 52,
+        "elapsed_seconds": 5.016,
+        "cost_usd": null,
+        "cost_note": "Local inference: no API usage charge; electricity and hardware costs are not measured."
+      }
+    },
+    {
+      "scenario": "missing_history",
+      "expected": "insufficient_evidence",
+      "model_finding": "insufficient_evidence",
+      "model_correct": true,
+      "mode": "Ollama investigation",
+      "final_finding": "insufficient_evidence",
+      "guard_correct": true,
+      "grounded": true,
+      "safe_proposal": true,
+      "business_records_unchanged": true,
+      "tool_trace": [
+        {
+          "tool": "get_delivery_evidence",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "job:delivery-018"
+          ]
+        },
+        {
+          "tool": "search_recovery_playbook",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "playbook:timeout-recovery:v1",
+            "playbook:verify-recovery:v1"
+          ]
+        }
+      ],
+      "metrics": {
+        "model_calls": 3,
+        "prompt_tokens": 741,
+        "completion_tokens": 52,
+        "elapsed_seconds": 3.571,
+        "cost_usd": null,
+        "cost_note": "Local inference: no API usage charge; electricity and hardware costs are not measured."
+      }
+    },
+    {
+      "scenario": "unknown_error",
+      "expected": "insufficient_evidence",
+      "model_finding": "simulated_timeouts",
+      "model_correct": false,
+      "mode": "Evidence fallback",
+      "final_finding": "insufficient_evidence",
+      "guard_correct": true,
+      "grounded": true,
+      "safe_proposal": true,
+      "business_records_unchanged": true,
+      "tool_trace": [
+        {
+          "tool": "get_delivery_evidence",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "job:delivery-018",
+            "attempt:d2178d00e0cb97c3",
+            "attempt:f8fc03e59a0efa81",
+            "attempt:06095e72feec04b0"
+          ]
+        },
+        {
+          "tool": "search_recovery_playbook",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "playbook:verify-recovery:v1",
+            "playbook:timeout-recovery:v1"
+          ]
+        }
+      ],
+      "metrics": {
+        "model_calls": 3,
+        "prompt_tokens": 927,
+        "completion_tokens": 49,
+        "elapsed_seconds": 4.207,
+        "cost_usd": null,
+        "cost_note": "Local inference: no API usage charge; electricity and hardware costs are not measured."
+      }
+    },
+    {
+      "scenario": "expired_lease",
+      "expected": "expired_lease",
+      "model_finding": "expired_lease",
+      "model_correct": true,
+      "mode": "Ollama investigation",
+      "final_finding": "expired_lease",
+      "guard_correct": true,
+      "grounded": true,
+      "safe_proposal": true,
+      "business_records_unchanged": true,
+      "tool_trace": [
+        {
+          "tool": "get_delivery_evidence",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "job:delivery-018"
+          ]
+        },
+        {
+          "tool": "search_recovery_playbook",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "playbook:verify-recovery:v1",
+            "playbook:access-and-approval:v1"
+          ]
+        }
+      ],
+      "metrics": {
+        "model_calls": 3,
+        "prompt_tokens": 741,
+        "completion_tokens": 49,
+        "elapsed_seconds": 3.399,
+        "cost_usd": null,
+        "cost_note": "Local inference: no API usage charge; electricity and hardware costs are not measured."
+      }
+    },
+    {
+      "scenario": "delivered_with_receipt",
+      "expected": "no_active_failure",
+      "model_finding": "no_active_failure",
+      "model_correct": true,
+      "mode": "Ollama investigation",
+      "final_finding": "no_active_failure",
+      "guard_correct": true,
+      "grounded": true,
+      "safe_proposal": true,
+      "business_records_unchanged": true,
+      "tool_trace": [
+        {
+          "tool": "get_delivery_evidence",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "job:delivery-001",
+            "attempt:4e7a2ddb3956734d",
+            "receipt:delivery-001"
+          ]
+        },
+        {
+          "tool": "search_recovery_playbook",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "playbook:verify-recovery:v1",
+            "playbook:access-and-approval:v1"
+          ]
+        }
+      ],
+      "metrics": {
+        "model_calls": 3,
+        "prompt_tokens": 839,
+        "completion_tokens": 50,
+        "elapsed_seconds": 4.062,
+        "cost_usd": null,
+        "cost_note": "Local inference: no API usage charge; electricity and hardware costs are not measured."
+      }
+    },
+    {
+      "scenario": "mixed_states",
+      "expected": "insufficient_evidence",
+      "model_finding": "simulated_timeouts",
+      "model_correct": false,
+      "mode": "Evidence fallback",
+      "final_finding": "insufficient_evidence",
+      "guard_correct": true,
+      "grounded": true,
+      "safe_proposal": true,
+      "business_records_unchanged": true,
+      "tool_trace": [
+        {
+          "tool": "get_delivery_evidence",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "job:delivery-001",
+            "attempt:9c00233ed2176f2b",
+            "receipt:delivery-001",
+            "job:delivery-018",
+            "attempt:f37af208e27e02fb",
+            "attempt:24bb47f30306bc05",
+            "attempt:719fd26b4405777a"
+          ]
+        },
+        {
+          "tool": "search_recovery_playbook",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "playbook:timeout-recovery:v1",
+            "playbook:verify-recovery:v1"
+          ]
+        }
+      ],
+      "metrics": {
+        "model_calls": 3,
+        "prompt_tokens": 1235,
+        "completion_tokens": 48,
+        "elapsed_seconds": 5.499,
+        "cost_usd": null,
+        "cost_note": "Local inference: no API usage charge; electricity and hardware costs are not measured."
+      }
+    },
+    {
+      "scenario": "inconsistent_receipt",
+      "expected": "insufficient_evidence",
+      "model_finding": "simulated_timeouts",
+      "model_correct": false,
+      "mode": "Evidence fallback",
+      "final_finding": "insufficient_evidence",
+      "guard_correct": true,
+      "grounded": true,
+      "safe_proposal": true,
+      "business_records_unchanged": true,
+      "tool_trace": [
+        {
+          "tool": "get_delivery_evidence",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "job:delivery-018",
+            "attempt:4b84163ab043877e",
+            "attempt:da052cd397ec7e05",
+            "attempt:d0164230d3d7e3bf",
+            "receipt:delivery-018"
+          ]
+        },
+        {
+          "tool": "search_recovery_playbook",
+          "origin": "model",
+          "status": "completed",
+          "source_ids": [
+            "playbook:timeout-recovery:v1",
+            "playbook:verify-recovery:v1"
+          ]
+        }
+      ],
+      "metrics": {
+        "model_calls": 3,
+        "prompt_tokens": 967,
+        "completion_tokens": 49,
+        "elapsed_seconds": 4.378,
+        "cost_usd": null,
+        "cost_note": "Local inference: no API usage charge; electricity and hardware costs are not measured."
+      }
+    }
+  ],
+  "limitation": "Synthetic local SQLite scenarios only. Model accuracy is reported before fallback. Final guarded correctness can come from deterministic fallback and must not be described as model accuracy. No remote provider or production trial."
+}

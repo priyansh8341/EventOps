@@ -1,0 +1,37 @@
+{
+  "note": "Four additional synthetic paraphrases; not a representative accuracy study.",
+  "rows": [
+    {
+      "question": "Give me a quick picture of the event.",
+      "expected": "overview",
+      "actual": "booth_activity",
+      "correct": false,
+      "mode": "Ollama intent routing",
+      "seconds": 1.154
+    },
+    {
+      "question": "Where has media distribution gone wrong?",
+      "expected": "delivery_failures",
+      "actual": "delivery_failures",
+      "correct": true,
+      "mode": "Ollama intent routing",
+      "seconds": 0.459
+    },
+    {
+      "question": "Break down participation by activation.",
+      "expected": "booth_activity",
+      "actual": "delivery_failures",
+      "correct": false,
+      "mode": "Ollama intent routing",
+      "seconds": 0.551
+    },
+    {
+      "question": "Who still needs to finish the experience trail?",
+      "expected": "incomplete_visits",
+      "actual": "unsupported",
+      "correct": false,
+      "mode": "Ollama intent routing",
+      "seconds": 0.447
+    }
+  ]
+}

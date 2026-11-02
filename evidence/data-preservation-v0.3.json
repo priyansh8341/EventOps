@@ -1,0 +1,37 @@
+{
+  "users": {
+    "before": 3,
+    "after": 3,
+    "all_original_rows_preserved": true
+  },
+  "visitors": {
+    "before": 37,
+    "after": 38,
+    "all_original_rows_preserved": true
+  },
+  "checkins": {
+    "before": 130,
+    "after": 130,
+    "all_original_rows_preserved": true
+  },
+  "jobs": {
+    "before": 25,
+    "after": 26,
+    "all_original_rows_preserved": true
+  },
+  "attempts": {
+    "before": 35,
+    "after": 39,
+    "all_original_rows_preserved": true
+  },
+  "receipts": {
+    "before": 24,
+    "after": 25,
+    "all_original_rows_preserved": true
+  },
+  "sessions": {
+    "before": 3,
+    "after": 3,
+    "all_original_rows_preserved": true
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "c009cc79f996d5fb",
+  "event_id": "summit-demo",
+  "actor": "Alex Morgan",
+  "question": "Investigate incident-demo-18c5b284002c6ed9 failure and propose a safe recovery.",
+  "state": "approved",
+  "created": 1792606482.154431,
+  "expires": 1792608282.154431,
+  "approved_by": "Alex Morgan",
+  "approved_at": 1792606528.841542,
+  "approval_reason": "Reviewed the incident evidence and approve simulated provider recovery.",
+  "outcome": "verified",
+  "verification": [
+    {
+      "job_id": "incident-demo-18c5b284002c6ed9",
+      "status": "verified",
+      "current_status": "delivered",
+      "attempts": 4,
+      "baseline_attempts": 3,
+      "receipt_id": "receipt:incident-demo-18c5b284002c6ed9"
+    }
+  ],
+  "mode": "Ollama investigation",
+  "model": "llama3.2:3b",
+  "model_finding": "simulated_timeouts",
+  "model_accepted": true,
+  "fallback_reason": null,
+  "evidence_digest": "d0121da8b2d4daf605071b9f620e35aa0e877952c9a0fa53efb46a82bfbccb8c",
+  "diagnosis": {
+    "finding": "simulated_timeouts",
+    "evidence_ids": [
+      "job:incident-demo-18c5b284002c6ed9"
+    ],
+    "playbook_ids": [
+      "playbook:timeout-recovery:v1"
+    ],
+    "recommendation": "retry_simulator_after_approval",
+    "title": "Repeated simulated provider timeouts",
+    "summary": "The selected dead-letter jobs have exhausted their attempt budgets with recorded simulated timeouts.",
+    "uncertainty": "The records do not establish a real provider outage or an external root cause."
+  },
+  "sources": [
+    {
+      "id": "job:incident-demo-18c5b284002c6ed9",
+      "status": "dead",
+      "attempts": 3,
+      "max_attempts": 3,
+      "fail_until": 99,
+      "last_error": "Simulated provider timeout",
+      "lease_until": 0.0,
+      "available": 1792606470.885826,
+      "type": "job",
+      "job_id": "incident-demo-18c5b284002c6ed9"
+    },
+    {
+      "id": "attempt:92c48f6c7c2e4a1a",
+      "type": "attempt",
+      "job_id": "incident-demo-18c5b284002c6ed9",
+      "number": 1,
+      "outcome": "simulated_timeout",
+      "created": 1792606440.885826
+    },
+    {
+      "id": "attempt:8805b1701186dc66",
+      "type": "attempt",
+      "job_id": "incident-demo-18c5b284002c6ed9",
+      "number": 2,
+      "outcome": "simulated_timeout",
+      "created": 1792606450.885826
+    },
+    {
+      "id": "attempt:24961c751332fab8",
+      "type": "attempt",
+      "job_id": "incident-demo-18c5b284002c6ed9",
+      "number": 3,
+      "outcome": "simulated_timeout",
+      "created": 1792606460.885826
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "playbook:timeout-recovery:v1",
+      "title": "Repeated simulated provider timeouts",
+      "text": "A dead delivery with simulated_timeout attempts and last error Simulated provider timeout has exhausted its simulator attempt budget. This proves repeated simulated timeouts, not a real provider outage or network root cause. After operator or admin approval, a scoped simulator recovery may set fail_until to the current attempt count, add three to max_attempts and queue a retry. Preserve all previous attempts. Never retry an active or delivered job.",
+      "score": 7.4942
+    },
+    {
+      "id": "playbook:verify-recovery:v1",
+      "title": "Verify the outcome after approval",
+      "text": "Queued is not recovered. Verify each approved job has a new delivered attempt after its baseline attempt count and a simulator receipt created at or after approval. A job still pending or processing is awaiting verification. A job that returns to dead is failed recovery. Historical receipts do not prove this recovery succeeded.",
+      "score": 6.2423
+    }
+  ],
+  "retrieval": "BM25 lexical retrieval \u00b7 versioned local playbooks",
+  "tool_trace": [
+    {
+      "tool": "get_delivery_evidence",
+      "origin": "model",
+      "status": "completed",
+      "source_ids": [
+        "job:incident-demo-18c5b284002c6ed9",
+        "attempt:92c48f6c7c2e4a1a",
+        "attempt:8805b1701186dc66",
+        "attempt:24961c751332fab8"
+      ]
+    },
+    {
+      "tool": "search_recovery_playbook",
+      "origin": "model",
+      "status": "completed",
+      "source_ids": [
+        "playbook:timeout-recovery:v1",
+        "playbook:verify-recovery:v1"
+      ]
+    }
+  ],
+  "metrics": {
+    "model_calls": 3,
+    "prompt_tokens": 1007,
+    "completion_tokens": 58,
+    "elapsed_seconds": 5.087,
+    "cost_usd": null,
+    "cost_note": "Local inference: no API usage charge; electricity and hardware costs are not measured."
+  },
+  "proposal": {
+    "action": "retry_simulated_deliveries",
+    "job_ids": [
+      "incident-demo-18c5b284002c6ed9"
+    ],
+    "requires_approval": true,
+    "title": "Recover selected simulator deliveries",
+    "impact": "Queue one new attempt per job, preserve history and extend each attempt budget by three. Simulate provider recovery."
+  }
+}

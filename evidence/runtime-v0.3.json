@@ -1,0 +1,17 @@
+{
+  "health": {
+    "ok": true,
+    "version": "0.3.0",
+    "delivery_provider": "local-simulator"
+  },
+  "root_status": 200,
+  "ai": {
+    "connected": true,
+    "model": "llama3.2:3b",
+    "status": "ready"
+  },
+  "responsive_viewport": {
+    "client_width": 387,
+    "document_scroll_width": 387
+  }
+}
