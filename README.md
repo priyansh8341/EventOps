@@ -1,6 +1,6 @@
 # EventOps - operations console
 
-Local version (0.3): a local full-stack portfolio application for registration, duplicate-safe check-in, persistent simulated delivery jobs and event-scoped operational answers across eight activation stations. Python/FastAPI, SQLAlchemy, React/TypeScript and Vite. This is a foundation, not a production messaging platform.
+A local event operations console for registration, duplicate-safe check-in, simulated media delivery, and incident investigation across eight activation stations. Built with FastAPI, SQLAlchemy, React, TypeScript and Vite.
 
 ## AI incident investigator
 
@@ -112,4 +112,4 @@ compose.yaml defines PostgreSQL, the API and a separate worker, with only the AP
 
 ## Evidence and next work
 
-See evidence/VERIFICATION-v0.3.md for current checks, evidence/VERIFICATION-v0.2.md for the eight-station release, and evidence/VERIFICATION.md for preserved v0.1 results. Run `.\.venv\Scripts\python.exe evaluate_workspace.py` for the isolated v0.2 development regression set. Next milestones: PostgreSQL integration checks, migrations, configurable event/booth management, real media storage, one messaging-provider adapter, stronger authentication/deployment and independent AI routing evaluation. Do not add simulated throughput, customer adoption or accuracy claims to a CV.
+See evidence/VERIFICATION-v0.3.md for current checks, evidence/VERIFICATION-v0.2.md for the eight-station release, and evidence/VERIFICATION.md for preserved v0.1 results. Run `.\.venv\Scripts\python.exe evaluate_workspace.py` for the isolated v0.2 development regression set. Next milestones: PostgreSQL integration checks, migrations, configurable event/booth management, real media storage, one messaging-provider adapter, stronger authentication/deployment and independent AI routing evaluation. Measurements come from synthetic development scenarios.
