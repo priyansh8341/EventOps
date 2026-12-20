@@ -1,0 +1,25 @@
+name: EventOps checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start EventOps with PostgreSQL
+        run: docker compose up --build --wait --wait-timeout 120
+      - name: Check registration and replay
+        run: docker compose exec -T api python - < scripts/postgres_smoke.py
+      - name: Check concurrent QR scans and delivery recovery
+        run: docker compose exec -T api python - < scripts/workflow_smoke.py
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop services
+        if: always()
+        run: docker compose down --volumes

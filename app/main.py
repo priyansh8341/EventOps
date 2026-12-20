@@ -18,6 +18,7 @@ from sqlalchemy import select,func,or_
 from sqlalchemy.exc import IntegrityError
 import qrcode
 import qrcode.image.svg
+from .metrics import install_metrics
 from .db import Base,engine,Session,ROOT
 from .models import User,LoginSession,Event,Membership,Booth,Visitor,Checkin,Job,Attempt,Receipt,Audit,Idempotency,Investigation,now,uid
 from .security import user_for,membership,verify,session_hash
@@ -88,6 +89,7 @@ async def lifespan(app):
         except asyncio.CancelledError:pass
 
 app=FastAPI(title='EventOps API',version='0.3.0',lifespan=lifespan)
+install_metrics(app)
 login_limits={}
 
 @app.middleware('http')
@@ -199,7 +201,20 @@ def checkin(event_id:str,payload:Scan,request:Request,idempotency_key:str|None=H
             if not visitor or not booth or booth.event_id!=event_id:raise HTTPException(404,'Visitor or booth not found in this event.')
             previous=db.scalar(select(Checkin).where(Checkin.visitor_id==visitor.id,Checkin.booth_id==booth.id))
             if previous:return dict(duplicate=True,name=visitor.name,booth=booth.name,id=previous.id)
-            check=Checkin(visitor_id=visitor.id,booth_id=booth.id);db.add(check);db.flush()
+            check = Checkin(visitor_id=visitor.id, booth_id=booth.id)
+            try:
+                with db.begin_nested():
+                    db.add(check)
+                    db.flush()
+            except IntegrityError:
+                previous = db.scalar(
+                    select(Checkin).where(
+                        Checkin.visitor_id == visitor.id, Checkin.booth_id == booth.id
+                    )
+                )
+                if previous is None:
+                    raise
+                return dict(duplicate=True, name=visitor.name, booth=booth.name, id=previous.id)
             audit(db,event_id,user,'visitor.checked_in',visitor.name+' · '+booth.name)
             return dict(duplicate=False,name=visitor.name,booth=booth.name,id=check.id)
         return mutation(db,user,event_id,idempotency_key,'checkin',payload.model_dump(),operation)
