@@ -112,10 +112,7 @@ compose.yaml defines PostgreSQL, the API and a separate worker, with only the AP
 
 ## Evidence and next work
 
-<<<<<<< HEAD
-See evidence/VERIFICATION-v0.3.md for current checks, evidence/VERIFICATION-v0.2.md for the eight-station release, and evidence/VERIFICATION.md for preserved v0.1 results. Run `.\.venv\Scripts\python.exe evaluate_workspace.py` for the isolated v0.2 development regression set. Next milestones: PostgreSQL integration checks, migrations, configurable event/booth management, real media storage, one messaging-provider adapter, stronger authentication/deployment and independent AI routing evaluation. Measurements come from synthetic development scenarios.
-=======
-See evidence/VERIFICATION-v0.3.md for current checks, evidence/VERIFICATION-v0.2.md for the eight-station release, and evidence/VERIFICATION.md for preserved v0.1 results. Run `.\.venv\Scripts\python.exe evaluate_workspace.py` for the isolated v0.2 development regression set. Next milestones: PostgreSQL integration checks, migrations, configurable event/booth management, real media storage, one messaging-provider adapter, stronger authentication/deployment and independent AI routing evaluation. Do not add simulated throughput, customer adoption or accuracy claims to a CV.
+See evidence/VERIFICATION-v0.3.md for current checks, evidence/VERIFICATION-v0.2.md for the eight-station release, and evidence/VERIFICATION.md for preserved v0.1 results. Run `.\.venv\Scripts\python.exe evaluate_workspace.py` for the isolated v0.2 development regression set. Next milestones: versioned database migrations, configurable event/booth management, real media storage, one messaging-provider adapter, stronger authentication/deployment and independent AI routing evaluation. Measurements come from synthetic development scenarios.
 
 ## Automated PostgreSQL smoke check
 
@@ -144,4 +141,3 @@ Open the [EventOps API dashboard](http://127.0.0.1:3000/d/eventops-api/eventops-
 On a local Windows Docker Desktop stack using PostgreSQL, 30 QR requests with up to 10 in flight returned one new check-in and 29 duplicate responses. The worker recovered from a configured simulated timeout and delivered on attempt two. These scenarios run in CI through scripts/workflow_smoke.py.
 
 In a separate local run, 200 authenticated workspace reads with up to 10 in flight completed with zero errors, 47.72 successful requests per second, a 187.61 ms median and a 356.23 ms p95. These figures describe the seeded demo on one machine.
->>>>>>> a686ec9 (Verify EventOps workflows on PostgreSQL and add API monitoring)
