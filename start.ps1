@@ -4,7 +4,7 @@ if (-not (Test-Path -LiteralPath '.venv/Scripts/python.exe')) {
     python -m venv .venv
     if ($LASTEXITCODE -ne 0) { throw 'Install Python 3.11 or later first.' }
 }
-if (!( & '.venv/Scripts/python.exe' -c "import importlib.util; print('ready' if importlib.util.find_spec('prometheus_client') else '')" )) {
+if (!( & '.venv/Scripts/python.exe' -c "import importlib.util; print('ready' if all(importlib.util.find_spec(name) for name in ('prometheus_client', 'redis')) else '')" )) {
     & '.venv/Scripts/python.exe' -m pip install -r requirements.txt
     if ($LASTEXITCODE -ne 0) { throw 'Python dependency installation failed.' }
 }

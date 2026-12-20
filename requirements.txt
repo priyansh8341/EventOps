@@ -6,3 +6,4 @@ SQLAlchemy>=2.0,<2.1
 qrcode>=8.0,<9
 psycopg[binary]>=3.2,<4
 prometheus-client==0.22.1
+redis==6.4.0

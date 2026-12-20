@@ -18,6 +18,8 @@ from sqlalchemy import select,func,or_
 from sqlalchemy.exc import IntegrityError
 import qrcode
 import qrcode.image.svg
+from redis.exceptions import RedisError
+from .login_limits import shared_login_allowed
 from .metrics import install_metrics
 from .db import Base,engine,Session,ROOT
 from .models import User,LoginSession,Event,Membership,Booth,Visitor,Checkin,Job,Attempt,Receipt,Audit,Idempotency,Investigation,now,uid
@@ -140,9 +142,18 @@ def health():return {'ok':True,'version':'0.3.0','delivery_provider':'local-simu
 @app.post('/api/login')
 def login(payload:Login,request:Request):
     address=request.client.host if request.client else 'local'
-    stamp=now();attempts=[t for t in login_limits.get(address,[]) if t>stamp-60]
-    if len(attempts)>=12:raise HTTPException(429,'Too many sign-in attempts. Wait one minute.')
-    attempts.append(stamp);login_limits[address]=attempts
+    stamp = now()
+    try:
+        allowed = shared_login_allowed(address)
+    except RedisError as exc:
+        raise HTTPException(503, "Sign-in is temporarily unavailable.") from exc
+    if allowed is None:
+        attempts = [t for t in login_limits.get(address, []) if t > stamp - 60]
+        allowed = len(attempts) < 12
+        if allowed:
+            login_limits[address] = [*attempts, stamp]
+    if not allowed:
+        raise HTTPException(429, "Too many sign-in attempts. Wait one minute.")
     with Session() as db:
         user=db.scalar(select(User).where(User.email==payload.email.casefold()))
         if not user or not verify(payload.password,user.password):raise HTTPException(401,'Email or password is incorrect.')

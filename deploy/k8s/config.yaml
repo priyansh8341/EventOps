@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: eventops-config}
+data:
+  EVENTOPS_REDIS_URL: redis://redis:6379/0
+  EVENTOPS_EMBEDDED_WORKER: "0"
+  EVENTOPS_AI_ENABLED: "0"

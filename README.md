@@ -141,3 +141,34 @@ Open the [EventOps API dashboard](http://127.0.0.1:3000/d/eventops-api/eventops-
 On a local Windows Docker Desktop stack using PostgreSQL, 30 QR requests with up to 10 in flight returned one new check-in and 29 duplicate responses. The worker recovered from a configured simulated timeout and delivered on attempt two. These scenarios run in CI through scripts/workflow_smoke.py.
 
 In a separate local run, 200 authenticated workspace reads with up to 10 in flight completed with zero errors, 47.72 successful requests per second, a 187.61 ms median and a 356.23 ms p95. These figures describe the seeded demo on one machine.
+
+## Infrastructure demo
+
+The infrastructure overlay adds an Nginx reverse proxy and a Redis-backed sign-in limit shared across API processes. PostgreSQL still stores registrations and delivery jobs. The Redis key expires 60 seconds after its first attempt, and the API rejects attempt 13 in that window. If configured Redis is unavailable, sign-in returns 503.
+
+~~~powershell
+docker compose -f compose.yaml -f compose.monitoring.yaml -f compose.infrastructure.yaml up -d --build --wait
+docker compose -f compose.yaml -f compose.monitoring.yaml -f compose.infrastructure.yaml run --rm --no-deps k6
+~~~
+
+The proxied demo listens at http://127.0.0.1:8086/. k6 makes 200 authenticated workspace requests with 10 virtual users. It requires zero HTTP errors and p95 below one second. A local Docker Desktop run completed all 200 with zero failures and a p95 of 432 ms. This is a synthetic workspace-read workload.
+
+### Kubernetes demo
+
+Use a disposable kind cluster with a default persistent storage class. The helper creates a namespace, generates its database secret, and waits for each workload to roll out.
+
+~~~powershell
+kind create cluster --name eventops-lab
+docker build -t eventops:dev .
+kind load docker-image eventops:dev --name eventops-lab
+./deploy/k8s/start.ps1
+kubectl --context kind-eventops-lab -n eventops-demo port-forward svc/nginx 8087:8080
+~~~
+
+Open http://127.0.0.1:8087/. The Kubernetes demo uses simulated deliveries and runs without contacting an AI model. The database claim persists across pod replacement.
+
+### Cloud deployment
+
+The same Kubernetes helper accepts a cloud context and an image reference with `-Context` and `-Image`. Build and push the image to a registry the chosen cluster can pull from. Use an isolated namespace and the cluster's default persistent storage class. Access the demo through an authenticated cluster connection and `kubectl port-forward`. The manifest keeps the services internal. Before opening public access, replace the built-in demo identities and configure HTTPS and secure cookies. A cloud account and a deployment target are still required to run the hosted environment.
+
+The local kind deployment passed the registration replay, 30-request duplicate scan, and simulated delivery retry checks. Nginx returned HTTP 200 through the Kubernetes service.

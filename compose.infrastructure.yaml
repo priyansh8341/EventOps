@@ -1,0 +1,31 @@
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+  api:
+    environment:
+      EVENTOPS_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "127.0.0.1:8086:8080"
+    volumes:
+      - ./deploy/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+  k6:
+    profiles: ["load"]
+    image: grafana/k6:1.0.0
+    volumes:
+      - ./load:/scripts:ro
+    environment:
+      EVENTOPS_BASE: http://nginx:8080
+    command: ["run", "/scripts/workspace.js"]
